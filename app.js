@@ -59,7 +59,7 @@
         '<div class="phrase__body">' +
           '<div class="phrase__meta">' +
             '<span class="phrase__speaker phrase__speaker--' +
-              (p.speaker === 'Гарри' ? 'harry' : 'ohara') + '">' + p.speaker + '</span>' +
+              (p.speaker === 'Harry' ? 'harry' : 'ohara') + '">' + p.speaker + '</span>' +
             '<span class="phrase__time">' + fmtClock(p.start) + ' → ' + fmtClock(p.end) + '</span>' +
           '</div>' +
           '<div class="phrase__text">' + escapeHtml(p.text) + '</div>' +

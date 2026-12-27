@@ -21,9 +21,11 @@ for (const line of lines) {
   const start = toSeconds(m[1], m[2], m[3]);
   const end = toSeconds(m[4], m[5], m[6]);
 
-  // Split "Гарри: текст" / "О’Хара: текст"
-  const c = m[7].match(/^(Гарри|О’Хара|О'Хара)\s*:\s*(.+)$/);
-  const speaker = c ? c[1] : '';
+  // Split "Гарри: текст" / "О’Хара: текст", нормализуем имена к английскому варианту
+  const c = m[7].match(/^(Гарри|Harry|О’Хара|О'Хара|O'Hara)\s*:\s*(.+)$/);
+  let speaker = c ? c[1] : '';
+  if (speaker === 'Гарри' || speaker === 'Harry') speaker = 'Harry';
+  if (speaker === 'О’Хара' || speaker === "О'Хара" || speaker === "O'Hara") speaker = "O'Hara";
   const phrase = c ? c[2].trim() : m[7].trim();
 
   phrases.push({
