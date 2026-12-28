@@ -1,4 +1,5 @@
-// Автогенерация: скрипт scripts/parse-transcript.js из расшифровки аудио
+// Автогенерация: скрипт scripts/parse-transcript.js из расшифровки аудио.
+// Вручную исправлены говорящие по расшифровке: №59 — Tywin; №60 и №65 — Tommen.
 const PHRASES = [
   {
     "start": 10.03,
@@ -351,13 +352,13 @@ const PHRASES = [
   {
     "start": 234.21,
     "end": 235.55,
-    "speaker": "Jaime",
+    "speaker": "Tywin",
     "text": "Do you know how that happens?"
   },
   {
     "start": 235.91,
     "end": 236.31,
-    "speaker": "Jaime",
+    "speaker": "Tommen",
     "text": "Yes."
   },
   {
@@ -387,7 +388,7 @@ const PHRASES = [
   {
     "start": 247.47,
     "end": 247.89,
-    "speaker": "Jaime",
+    "speaker": "Tommen",
     "text": "I'm all right."
   }
 ];
