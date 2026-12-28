@@ -1,5 +1,5 @@
 // Автогенерация: скрипт scripts/parse-transcript.js из расшифровки аудио.
-// Вручную исправлены говорящие по расшифровке: №59 — Tywin; №60 и №65 — Tommen.
+// Вручную исправлены говорящие по расшифровке: №59 — Tywin; №60, №65 и №19 — Tommen.
 const PHRASES = [
   {
     "start": 10.03,
@@ -112,7 +112,7 @@ const PHRASES = [
   {
     "start": 80.48,
     "end": 80.92,
-    "speaker": "Cersei",
+    "speaker": "Tommen",
     "text": "Justice."
   },
   {
