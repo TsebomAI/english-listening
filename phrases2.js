@@ -74,9 +74,9 @@ const PHRASES = [
     "text": "This is hardly the place of the time."
   },
   {
-    "start": 51.95,
+    "start": 50.25,
     "end": 52.51,
-    "speaker": "Cersei",
+    "speaker": "Tommen",
     "text": "Holiness?"
   },
   {
