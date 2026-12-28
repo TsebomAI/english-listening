@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game of Thrones — What Makes a Good King? | Изучение английского по аудио</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header__badge">🎧 Аудиоурок 2</div>
+      <h1 class="header__title">What Makes a Good King?</h1>
+      <p class="header__subtitle">
+        Сцена Твиена и Томмена из «Игры престолов» (Game of Thrones, 4x03
+        «Breaker of Chains»). Слушайте фразу за фразой, повторяйте
+        и тренируйте аудирование.
+      </p>
+      <nav class="header__nav">
+        <a class="header__nav-link" href="index.html">🎬 MobLand</a>
+        <a class="header__nav-link header__nav-link--active" href="lesson2.html">👑 Game of Thrones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Плеер -->
+    <section class="player" id="player">
+      <div class="player__row">
+        <button class="player__bigbtn" id="btnPlayMain" aria-label="Проиграть / пауза">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" id="iconMain">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+
+        <div class="player__track">
+          <div class="player__info">
+            <span id="timeCurrent" class="player__time">0:00</span>
+            <span class="player__title">Tywin &amp; Tommen — What Makes a Good King? (Game of Thrones 4x03)</span>
+            <span id="timeTotal" class="player__time">–:––</span>
+          </div>
+          <div class="player__bar" id="seekBar">
+            <div class="player__bar-fill" id="seekFill"></div>
+            <div class="player__bar-thumb" id="seekThumb"></div>
+          </div>
+        </div>
+
+        <div class="player__speed" title="Скорость воспроизведения">
+          <span class="player__speed-label">Скорость</span>
+          <div class="player__speed-btns">
+            <button class="speed-btn" data-speed="0.5">0.5×</button>
+            <button class="speed-btn" data-speed="0.75">0.75×</button>
+            <button class="speed-btn active" data-speed="1">1×</button>
+            <button class="speed-btn" data-speed="1.25">1.25×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="player__repeat">
+        <span class="player__speed-label">Повторять фразу:</span>
+        <div class="player__speed-btns" id="repeatBtns">
+          <button class="repeat-btn active" data-repeat="1">1 раз</button>
+          <button class="repeat-btn" data-repeat="2">2 раза</button>
+          <button class="repeat-btn" data-repeat="3">3 раза</button>
+          <button class="repeat-btn" data-repeat="loop">🔁 Зациклить</button>
+        </div>
+      </div>
+
+      <audio id="audio" src="audio/lesson2.mp3" preload="metadata"></audio>
+    </section>
+
+    <!-- Фразы -->
+    <section class="phrases">
+      <div class="phrases__head">
+        <h2 class="phrases__title">Фразы из расшифровки</h2>
+        <span class="phrases__count" id="phrasesCount"></span>
+      </div>
+      <p class="phrases__hint">
+        Нажмите ▶ на строке, чтобы прослушать только этот фрагмент.
+        Подсказка: <b>Пробел</b> — пауза/играть всё аудио, <b>←/→</b> — перемотка на 5 секунд.
+      </p>
+      <ol class="phrases__list" id="phraseList"></ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Урок создан для изучения английского языка по аутентичному аудио.
+    </div>
+  </footer>
+
+  <script src="phrases2.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

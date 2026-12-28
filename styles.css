@@ -8,8 +8,6 @@
   --text-dim: #9aa1b2;
   --border: #262c3a;
   --radius: 14px;
-  --speaker-harry: #e8b34b;
-  --speaker-ohara: #6bc4ff;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -62,6 +60,33 @@ body {
   margin-top: 10px;
   color: var(--text-dim);
   max-width: 640px;
+}
+
+.header__nav {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.header__nav-link {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: all 0.12s ease;
+}
+.header__nav-link:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.header__nav-link--active {
+  background: rgba(232, 179, 75, 0.15);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* ---------- Плеер ---------- */
@@ -306,14 +331,15 @@ audio { display: none; }
   padding: 2px 8px;
   border-radius: 999px;
 }
-.phrase__speaker--harry {
-  color: var(--speaker-harry);
-  background: rgba(232, 179, 75, 0.12);
-}
-.phrase__speaker--ohara {
-  color: var(--speaker-ohara);
-  background: rgba(107, 196, 255, 0.12);
-}
+/* Палитра: цвет назначается говорящему по порядку появления */
+.phrase__speaker--sc-0 { color: #e8b34b; background: rgba(232, 179, 75, 0.12); }
+.phrase__speaker--sc-1 { color: #6bc4ff; background: rgba(107, 196, 255, 0.12); }
+.phrase__speaker--sc-2 { color: #7ddb8e; background: rgba(125, 219, 142, 0.12); }
+.phrase__speaker--sc-3 { color: #d98ef0; background: rgba(217, 142, 240, 0.12); }
+.phrase__speaker--sc-4 { color: #ff9d76; background: rgba(255, 157, 118, 0.12); }
+.phrase__speaker--sc-5 { color: #f0e08e; background: rgba(240, 224, 142, 0.12); }
+.phrase__speaker--sc-6 { color: #8ee8e0; background: rgba(142, 232, 224, 0.12); }
+.phrase__speaker--sc-7 { color: #ff8fb1; background: rgba(255, 143, 177, 0.12); }
 
 .phrase__time {
   font-size: 12px;

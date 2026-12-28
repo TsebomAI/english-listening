@@ -24,7 +24,16 @@
 
   let playbackRate = 1;      // скорость, выбранная пользователем
   let repeatCount = 1;       // 1..3 или 'loop'
-  let fragment = null;       // текущая играющая фраза { index, end, repeatsLeft }
+  let fragment = null;       // текущая играющая фраза { index, start, end, repeatsLeft }
+
+  // Цвета говорящих назначаются по порядку появления (до 8 вариантов)
+  const speakerColors = {};
+  function speakerColorClass(name) {
+    if (!speakerColors[name]) {
+      speakerColors[name] = 'sc-' + Object.keys(speakerColors).length;
+    }
+    return speakerColors[name];
+  }
 
   /* ---------- Утилиты ---------- */
 
@@ -58,8 +67,7 @@
         '</button>' +
         '<div class="phrase__body">' +
           '<div class="phrase__meta">' +
-            '<span class="phrase__speaker phrase__speaker--' +
-              (p.speaker === 'Harry' ? 'harry' : 'ohara') + '">' + p.speaker + '</span>' +
+            '<span class="phrase__speaker phrase__speaker--' + speakerColorClass(p.speaker) + '">' + p.speaker + '</span>' +
             '<span class="phrase__time">' + fmtClock(p.start) + ' → ' + fmtClock(p.end) + '</span>' +
           '</div>' +
           '<div class="phrase__text">' + escapeHtml(p.text) + '</div>' +
