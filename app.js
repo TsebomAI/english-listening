@@ -26,6 +26,10 @@
   let repeatCount = 1;       // 1..3 или 'loop'
   let fragment = null;       // текущая играющая фраза { index, start, end, repeatsLeft }
 
+  // Трек заканчивается вместе с последней фразой расшифровки
+  const lastPhrase = PHRASES[PHRASES.length - 1];
+  const TRACK_END = lastPhrase ? lastPhrase.end + 0.15 : Infinity;
+
   // Цвета говорящих назначаются по порядку появления (до 8 вариантов)
   const speakerColors = {};
   function speakerColorClass(name) {
@@ -124,9 +128,15 @@
     iconMain.innerHTML = audio.paused ? ICON_PLAY : ICON_PAUSE;
   }
 
-  function updateProgress() {
+  // Длительность в рамках урока: до конца последней фразы
+  function effectiveDuration() {
     const d = audio.duration || 0;
-    const pct = d ? (audio.currentTime / d) * 100 : 0;
+    return d ? Math.min(d, TRACK_END) : 0;
+  }
+
+  function updateProgress() {
+    const d = effectiveDuration();
+    const pct = d ? Math.min(100, (audio.currentTime / d) * 100) : 0;
     seekFill.style.width = pct + '%';
     seekThumb.style.left = pct + '%';
     timeCurrent.textContent = fmtTime(audio.currentTime);
@@ -135,8 +145,13 @@
 
   function togglePlay() {
     stopFragment();
-    if (audio.paused) audio.play();
-    else audio.pause();
+    if (audio.paused) {
+      // если трек уже доигран до конца урока — начинаем заново
+      if (audio.currentTime >= TRACK_END - 0.05) audio.currentTime = 0;
+      audio.play();
+    } else {
+      audio.pause();
+    }
   }
 
   btnPlayMain.addEventListener('click', togglePlay);
@@ -167,15 +182,25 @@
     }
 
     // подсветка текущей фразы при общем воспроизведении
-    if (!fragment) highlight(indexOfTime(audio.currentTime));
+    if (!fragment) {
+      // конец урока — вместе с последней фразой
+      if (audio.currentTime >= TRACK_END) {
+        audio.pause();
+        audio.currentTime = TRACK_END;
+        updateProgress();
+        return;
+      }
+      highlight(indexOfTime(audio.currentTime));
+    }
   }
 
   // перемотка кликом по полосе
   function seekFromEvent(e) {
     const rect = seekBar.getBoundingClientRect();
     const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-    if (audio.duration) {
-      audio.currentTime = ratio * audio.duration;
+    const d = effectiveDuration();
+    if (d) {
+      audio.currentTime = Math.min(ratio * d, TRACK_END);
       updateProgress();
     }
   }
@@ -206,6 +231,7 @@
     // но не заходим на следующую фразу
     let effEnd = p.end + 0.35;
     if (next && next.start - 0.02 < effEnd) effEnd = Math.max(p.end, next.start - 0.02);
+    effEnd = Math.min(effEnd, TRACK_END);
 
     stopFragment();
     fragment = {
@@ -269,7 +295,7 @@
         break;
       case 'ArrowRight':
         e.preventDefault();
-        audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 5);
+        audio.currentTime = Math.min(effectiveDuration() || 0, audio.currentTime + 5);
         break;
     }
   });
